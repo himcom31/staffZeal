@@ -1,0 +1,253 @@
+/* Grid layouts */
+.row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.row3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 20px;
+}
+@media(max-width:620px) { .row2, .row3 { grid-template-columns: 1fr; } }
+
+/* Field group */
+.fg {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--slate);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.req { color: var(--amber); font-size: 13px; margin-left: 3px; }
+.errMsg { font-size: 11.5px; color: var(--red); font-weight: 500; margin-top: 2px; }
+.hint { font-size: 11.5px; color: var(--slate2); margin-top: 2px; }
+
+.textarea {
+  width: 100%;
+  padding: 13px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-size: 14.5px;
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--page);
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  outline: none;
+  resize: vertical;
+  line-height: 1.6;
+}
+.textarea:focus {
+  border-color: var(--indigo3);
+  background: var(--white);
+  box-shadow: 0 0 0 3px rgba(67,56,202,0.1);
+}
+.textarea::placeholder { color: var(--slate2); font-size: 14px; }
+
+/* Divider */
+.divider {
+  height: 1px;
+  background: var(--border);
+}
+
+/* Section label */
+.sectionLabel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+.sectionLabel::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* Info Banner */
+.infoBanner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid rgba(67,56,202,0.12);
+  border-radius: 12px;
+  padding: 16px 18px;
+  font-size: 13px;
+  color: var(--slate);
+  line-height: 1.6;
+}
+.infoBanner span:first-child { font-size: 18px; flex-shrink: 0; }
+
+/* Review items */
+.reviewSection { display: flex; flex-direction: column; gap: 18px; }
+.reviewBlock {
+  background: var(--page);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 22px;
+}
+.reviewBlockTitle {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.reviewGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; }
+@media(max-width:500px) { .reviewGrid { grid-template-columns: 1fr; } }
+.reviewItem { display: flex; flex-direction: column; gap: 3px; }
+.reviewKey { font-size: 11px; font-weight: 600; color: var(--slate2); text-transform: uppercase; letter-spacing: 0.05em; }
+.reviewVal { font-size: 14px; font-weight: 500; color: var(--text); }
+.reviewVal.empty { color: var(--slate2); font-style: italic; }
+
+/* Tags in review */
+.tagRow { display: flex; flex-wrap: wrap; gap: 6px; }
+.reviewTag {
+  background: var(--indigo);
+  color: var(--white);
+  padding: 4px 10px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.reviewTagAmber {
+  background: var(--amber-pale);
+  color: var(--indigo);
+  border: 1px solid rgba(245,158,11,0.3);
+  padding: 4px 10px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Terms */
+.termsLabel {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: var(--page);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.termsLabel:hover { border-color: var(--amber); }
+.termsLabelActive { border-color: var(--amber) !important; background: var(--amber-pale) !important; }
+.termsBox {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 1.5px solid var(--border);
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+  transition: all 0.2s;
+}
+.termsBoxActive { background: var(--amber) !important; border-color: var(--amber) !important; }
+.termsBox svg { width: 12px; height: 12px; stroke: var(--indigo); fill: none; stroke-width: 3; stroke-linecap: round; }
+.termsText { font-size: 13.5px; color: var(--slate); line-height: 1.7; }
+.termsText a { color: var(--indigo); font-weight: 600; text-decoration: underline; }
+
+/* Upload zone */
+.uploadZone {
+  border: 2px dashed var(--border);
+  border-radius: 14px;
+  padding: 36px 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  background: var(--page);
+  position: relative;
+}
+.uploadZone:hover, .uploadZoneDrag {
+  border-color: var(--amber);
+  background: var(--amber-pale);
+}
+.uploadZone input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+.uzIcon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+  font-size: 24px;
+}
+.uzTitle { font-size: 15px; font-weight: 700; color: var(--indigo); margin-bottom: 6px; font-family: var(--font-display); }
+.uzSub { font-size: 13px; color: var(--slate2); }
+.uzBadges { display: flex; gap: 8px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
+.uzBadge {
+  padding: 4px 10px;
+  border-radius: 5px;
+  background: var(--surface);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--slate);
+  letter-spacing: 0.04em;
+}
+
+/* Upload preview */
+.uploadPreview {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  background: var(--amber-pale);
+  border: 1px solid rgba(245,158,11,0.25);
+  border-radius: 12px;
+}
+.upFileIcon {
+  width: 40px;
+  height: 40px;
+  background: var(--amber);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.upName { font-size: 13.5px; font-weight: 600; color: var(--indigo); flex: 1; }
+.upSize { font-size: 12px; color: var(--slate2); }
+.upRemove {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 16px;
+  color: var(--slate);
+}
+.upRemove:hover { border-color: var(--red); background: #FEF2F2; color: var(--red); }

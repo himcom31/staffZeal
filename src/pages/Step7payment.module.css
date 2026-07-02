@@ -1,0 +1,345 @@
+.page {
+  width: 100%;
+  animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Single-column stack — works the same on every screen size */
+.wrap {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ── Card ── */
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: var(--sh-md);
+  width: 100%;
+  box-sizing: border-box;
+}
+@media (max-width: 480px) {
+  .card { padding: 20px 16px; border-radius: 16px; }
+}
+
+.cardTitle {
+  font-family: var(--font-display);
+  font-size: clamp(18px, 4vw, 22px);
+  font-weight: 700;
+  color: var(--indigo);
+  margin-bottom: 6px;
+}
+.cardSub {
+  font-size: 13.5px;
+  color: var(--slate);
+  line-height: 1.6;
+  margin-bottom: 22px;
+}
+
+/* ── Payment box ── */
+.payBox {
+  background: linear-gradient(135deg, var(--indigo) 0%, var(--indigo2) 100%);
+  border-radius: 16px;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  box-sizing: border-box;
+}
+@media (max-width: 480px) {
+  .payBox { padding: 18px 14px; }
+}
+.payBox::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245,158,11,0.12) 0%, transparent 65%);
+  pointer-events: none;
+}
+.payLabel {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 10px;
+  position: relative; z-index: 1;
+}
+.payAmount {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 18px;
+  position: relative; z-index: 1;
+}
+.payCurrency {
+  font-size: 18px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.7);
+  margin-top: 6px;
+}
+.payNum {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 12vw, 56px);
+  color: var(--white);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.payPeriod {
+  font-size: 11px;
+  color: rgba(255,255,255,0.4);
+  align-self: flex-end;
+  padding-bottom: 6px;
+}
+.payDivider {
+  height: 1px;
+  background: rgba(255,255,255,0.1);
+  margin: 0 0 18px;
+  position: relative; z-index: 1;
+}
+.payFeatures {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 22px;
+  position: relative; z-index: 1;
+}
+.payFeature {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.8);
+  line-height: 1.5;
+}
+.payCheck {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: rgba(16,185,129,0.2);
+  border: 1px solid rgba(16,185,129,0.4);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px;
+  color: #10B981;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ── Pay button ── */
+.payBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 16px;
+  background: var(--amber);
+  color: var(--indigo);
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative; z-index: 1;
+  font-family: var(--font-body);
+  letter-spacing: 0.01em;
+  box-sizing: border-box;
+}
+.payBtn:hover:not(:disabled) {
+  background: #FCD34D;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(245,158,11,0.35);
+}
+.payBtn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+.payBtnDone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 16px;
+  background: #10B981;
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: 12px;
+  position: relative; z-index: 1;
+  box-sizing: border-box;
+}
+
+.payErr {
+  margin-top: 14px;
+  background: rgba(239,68,68,0.12);
+  border: 1px solid rgba(239,68,68,0.3);
+  color: #FCA5A5;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  position: relative; z-index: 1;
+}
+
+.payNote {
+  font-size: 11px;
+  color: rgba(255,255,255,0.4);
+  text-align: center;
+  margin-top: 14px;
+  line-height: 1.6;
+  position: relative; z-index: 1;
+}
+.payMethods {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  margin-top: 12px;
+  flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.payBadge {
+  padding: 4px 9px;
+  border-radius: 5px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.55);
+  white-space: nowrap;
+}
+
+/* ── Sidebar-style cards (timer / help) ── */
+.sideCard {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: var(--sh-sm);
+  width: 100%;
+  box-sizing: border-box;
+}
+@media (max-width: 480px) {
+  .sideCard { padding: 18px 16px; border-radius: 14px; }
+}
+.sideTitle {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--indigo);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Timer */
+.timerBox {
+  background: var(--indigo);
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+  margin-bottom: 14px;
+}
+.timerLabel {
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.45);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.timerDials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.timerUnit { text-align: center; }
+.timerNum {
+  font-family: var(--font-display);
+  font-size: 32px;
+  color: var(--amber);
+  line-height: 1;
+  font-weight: 700;
+}
+.timerSub {
+  font-size: 9px;
+  color: rgba(255,255,255,0.35);
+  margin-top: 3px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.timerColon {
+  font-family: var(--font-display);
+  font-size: 26px;
+  color: rgba(245,158,11,0.4);
+  margin-bottom: 8px;
+}
+.timerNote {
+  font-size: 12.5px;
+  color: var(--slate2);
+  line-height: 1.6;
+}
+
+/* Help */
+.helpList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.helpItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--slate);
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.helpItem:hover {
+  border-color: var(--amber);
+  background: var(--amber-pale);
+  color: var(--indigo);
+}
+
+/* ── Back btn ── */
+.backBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 13px 20px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  background: var(--white);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--slate);
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: var(--font-body);
+  box-sizing: border-box;
+}
+.backBtn:hover {
+  border-color: var(--indigo3);
+  color: var(--indigo);
+  background: var(--surface);
+}
